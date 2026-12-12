@@ -1,9 +1,54 @@
-# Green Pulse
+# Green Pulse — Air Quality
 
-Run the notebook first to train the model and generate these files.
-Install with pip install -r requirements.txt and run uvicorn app:app.
-Tests: python -m pytest -q. Interactive demo: /docs.
-Before updating, retain the previous tagged Docker image and model.
-If input drift or alert error rises, check station logs and confirm using
-trusted measurements. Redeploy the previous tagged image when appropriate,
-then check /health and a known /predict example before restoring traffic.
+**Орындаған:** Нуршат Сакидуллаева  
+**Пән:** Machine Learning II, RK2 · 6-нұсқа
+
+## Жобаның мақсаты
+
+Кешегі ауа сапасының өлшемі жоқ кезде модель бүгінгі қатты
+ластануды байқай ала ма деген сұрақты зерттедім.
+
+Дерек: [Beijing Multi-Site Air Quality](https://doi.org/10.24432/C5RK5G).
+
+## Негізгі нәтиже
+
+Тестте кешегі өлшем бар кезде модель қатты ластанған күндердің
+43,4%-ын өткізіп алды. Кешегі өлшемді жасырғанда бұл көрсеткіш 100%
+болды. Ескерту шегін төмендеткенде көрсеткіш 11,5%-ға түсті,
+бірақ артық ескерту 20,7%-ға дейін көбейді.
+
+Бұлар кешегі өлшемді әдейі жасырған тәжірибенің нәтижелері.
+VAE және GAN арқылы жасалған деректерді қосу модельді жақсартпады.
+
+## Notebook-ты қалай ашуға болады?
+
+1. [Green_Pulse_Nurshat.ipynb](Green_Pulse_Nurshat.ipynb) файлын жүктеп ал.
+2. Google Colab-та **File → Upload notebook** арқылы аш.
+3. **Runtime → Run all** бас. Кестелер мен графиктер notebook ішінде.
+
+## Репозиторийдегі файлдар
+
+- `Green_Pulse_Nurshat.ipynb` — талдау коды, графиктер және нәтижелер.
+- `app.py` және `alert.joblib` — API мен үйретілген модель.
+- `test_app.py` — API-ға арналған 5 тест.
+- `requirements.txt` — қажетті Python кітапханалары.
+- `Dockerfile` — API-ды Docker арқылы іске қосу файлы.
+- `.github/workflows/ci.yml` — GitHub-та автоматты тексеру файлы.
+
+## API-ды іске қосу
+
+```bash
+python -m pip install -r requirements.txt
+python -m uvicorn app:app
+```
+
+Браузерден `http://127.0.0.1:8000/docs` аш.
+`/health` API жұмысын тексереді, `/predict` ескерту деңгейін қайтарады.
+
+Тесттерді орындау: `python -m pytest -q`.
+
+## Алдыңғы нұсқаға қайту
+
+Жаңа нұсқаны шығармай тұрып, жұмыс істеп тұрған Docker образын
+бөлек тегпен сақтаймын. Жаңартудан кейін API қате берсе, сол образды
+қайта іске қосып, `/health` пен `/predict` жауаптарын тексеремін.
